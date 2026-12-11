@@ -519,5 +519,5 @@
   }
 
   App.siap.then(mulai);
-  window.Rekap = { segarkan: segarkan };
+  window.Rekap = { segarkan: segarkan, kirim: async function (jenis, g) { const p = periode(jenis, g || 0); const pb = periode(jenis, (g || 0) - 1); const [r, rb] = await Promise.all([ambilRingkas(p), ambilRingkas(pb)]); if (!r.jml) { App.toast('Belum ada transaksi di periode ini', 'gagal'); return false; } const tutup = jenis === 'harian' ? await ambilTutup(p.dari) : null; await kirimWa(teksRekap(p, r, rb, tutup)); return true; } };
 })();
