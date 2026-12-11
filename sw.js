@@ -5,7 +5,7 @@
 
 // Kalau kamu mengubah file app dan HP masih menampilkan versi lama,
 // naikkan angka versi ini (v1 -> v2 -> v3, dst.)
-const VERSI = 'vinki-toko-v19';
+const VERSI = 'vinki-toko-v20';
 
 // Daftar file yang disimpan. File yang belum dibuat dilewati,
 // jadi aman walaupun file JS-nya baru dibuat bertahap.
@@ -36,6 +36,7 @@ const FILE_APP = [
   './js/promo.js',
   './js/pengeluaran.js',
   './js/backup.js',
+  './js/sinkron.js',
   './js/xlsx.full.min.js'
 ];
 

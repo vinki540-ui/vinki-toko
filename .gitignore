@@ -1,3 +1,5 @@
 
 *.pem
 kunci-rahasia*
+
+node_modules

@@ -1,0 +1,24 @@
+{
+  "name": "vinki-toko",
+  "version": "1.0.0",
+  "description": "",
+  "main": "sw.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vinki540-ui/vinki-toko.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/vinki540-ui/vinki-toko/issues"
+  },
+  "homepage": "https://github.com/vinki540-ui/vinki-toko#readme",
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2"
+  }
+}
