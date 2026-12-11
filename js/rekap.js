@@ -62,7 +62,7 @@
 
   /* ---------------- Hitung ringkasan ---------------- */
   function ringkas(daftar) {
-    const r = { omset: 0, laba: 0, jml: daftar.length, pcs: 0, metode: { tunai: 0, qris: 0, transfer: 0 }, produk: {}, perHari: {}, perJam: [] };
+    const r = { omset: 0, laba: 0, jml: daftar.length, pcs: 0, metode: { tunai: 0, qris: 0, transfer: 0, kasbon: 0 }, produk: {}, perHari: {}, perJam: [] };
     for (let i = 0; i < 24; i++) r.perJam.push(0);
     daftar.forEach((t) => {
       const total = Number(t.total) || 0;
@@ -131,7 +131,7 @@
     t += 'Barang terjual: ' + r.pcs + ' pcs\n';
     const b = bandingTeks(r.omset, sebelum ? sebelum.omset : 0, pembanding);
     if (b) t += b + '\n';
-    t += '\nTunai: ' + rp(r.metode.tunai) + '\nQRIS: ' + rp(r.metode.qris) + '\nTransfer: ' + rp(r.metode.transfer) + '\n';
+    t += '\nTunai: ' + rp(r.metode.tunai) + '\nQRIS: ' + rp(r.metode.qris) + '\nTransfer: ' + rp(r.metode.transfer) + '\n' + (r.metode.kasbon ? 'Kasbon (belum dibayar): ' + rp(r.metode.kasbon) + '\n' : '');
     if (r.terlaris.length) {
       t += '\nTerlaris:\n';
       r.terlaris.slice(0, 3).forEach((x, i) => { t += (i + 1) + '. ' + x.nama + ' (' + x.qty + ' pcs)\n'; });
@@ -253,7 +253,7 @@
         '<div><small>Transaksi</small><b>' + r.jml + '</b></div>' +
         '<div><small>Barang terjual</small><b>' + r.pcs + ' pcs</b></div></div>';
       h += '<div>' + banding(r.omset, rb.omset, pembanding) + '</div>';
-      h += '<div class="rk-baris">Tunai ' + rp(r.metode.tunai) + ' &middot; QRIS ' + rp(r.metode.qris) + ' &middot; Transfer ' + rp(r.metode.transfer) + '</div>';
+      h += '<div class="rk-baris">Tunai ' + rp(r.metode.tunai) + ' &middot; QRIS ' + rp(r.metode.qris) + ' &middot; Transfer ' + rp(r.metode.transfer) + (r.metode.kasbon ? ' &middot; Kasbon ' + rp(r.metode.kasbon) : '') + '</div>';
       if (tabAktif !== 'harian') {
         const ht = hariTersibuk(r);
         if (ht) h += '<div class="rk-baris">Hari paling ramai: <b>' + esc(ht.teks) + '</b> (' + rp(ht.omset) + ')</div>';
@@ -302,14 +302,14 @@
     const p = periode('harian', 0);
     const r = await ambilRingkas(p);
     const modalLama = Number(await DB.ambilSetelan('modalLaci', 0)) || 0;
-    const tunai = r.metode.tunai;
+    const tunai = r.metode.tunai + (window.Kasbon ? await Kasbon.pelunasanTunaiHari(p.dari) : 0);
     App.modalUmum('Tutup Kasir - ' + p.label,
       '<div class="rk-form">' +
       '<label>Uang modal awal di laci (Rp)</label><input id="rkModal" type="number" inputmode="numeric" min="0" value="' + modalLama + '">' +
       '<label>Uang tunai yang ada di laci sekarang (Rp)</label><input id="rkFisik" type="number" inputmode="numeric" min="0" placeholder="Hitung uang di laci, lalu isi">' +
       '<label>Catatan (boleh kosong)</label><input id="rkCatatan" type="text" maxlength="80" placeholder="Misal: ada kembalian kurang">' +
       '<div class="rk-hasil">' +
-      '<div><span>Penjualan tunai hari ini</span><b>' + rp(tunai) + '</b></div>' +
+      '<div><span>Tunai masuk hari ini</span><b>' + rp(tunai) + '</b></div>' +
       '<div><span>Seharusnya ada di laci</span><b id="rkSeharusnya">' + rp(modalLama + tunai) + '</b></div>' +
       '<div class="besar"><span>Selisih</span><b id="rkSelisih">-</b></div>' +
       '</div>' +
